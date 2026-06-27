@@ -1,0 +1,230 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import "@fontsource/inter-tight/400.css";
+@import "@fontsource/inter-tight/600.css";
+@import "@fontsource/inter-tight/700.css";
+@import "@fontsource/inter-tight/800.css";
+@import "@fontsource/inter-tight/900.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * THE WHITE ARENA — Design system for FIFA World Cup 2026 broadcast site
+ * Light-mode-first, editorial precision, broadcast gravitas.
+ * All colors in oklch. Use semantic tokens; never hardcode hex in components.
+ */
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-emerald: var(--emerald);
+  --color-emerald-foreground: var(--emerald-foreground);
+  --color-live: var(--live);
+  --color-live-foreground: var(--live-foreground);
+  --color-upcoming: var(--upcoming);
+  --color-upcoming-foreground: var(--upcoming-foreground);
+  --color-finished: var(--finished);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-elevated: 0 2px 8px oklch(0 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.04);
+  --shadow-floating: 0 12px 32px oklch(0 0 0 / 0.08), 0 4px 12px oklch(0 0 0 / 0.04);
+  --shadow-hero: 0 24px 64px oklch(0.2 0.04 265 / 0.12);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Base */
+  --background: oklch(1 0 0);                         /* #FFFFFF */
+  --foreground: oklch(0.21 0.03 265);                 /* deep navy ink */
+  --surface: oklch(0.985 0.005 250);                  /* #FAFBFC warm off-white */
+  --surface-2: oklch(0.965 0.006 250);                /* #F1F3F5 structural gray */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.03 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.03 265);
+
+  /* Brand */
+  --primary: oklch(0.235 0.04 260);                   /* Deep Navy #1A2332 */
+  --primary-foreground: oklch(0.99 0.003 250);
+  --secondary: oklch(0.965 0.006 250);
+  --secondary-foreground: oklch(0.235 0.04 260);
+
+  --muted: oklch(0.965 0.006 250);
+  --muted-foreground: oklch(0.5 0.02 260);
+
+  --accent: oklch(0.95 0.01 260);
+  --accent-foreground: oklch(0.235 0.04 260);
+
+  /* Championship Gold #D4AF37 */
+  --gold: oklch(0.78 0.13 86);
+  --gold-foreground: oklch(0.21 0.03 265);
+
+  /* Stadium Emerald #00875A */
+  --emerald: oklch(0.52 0.13 161);
+  --emerald-foreground: oklch(0.99 0.003 250);
+
+  /* Live / state colors */
+  --live: oklch(0.62 0.23 22);                        /* #E63946 */
+  --live-foreground: oklch(0.99 0.003 250);
+  --upcoming: oklch(0.5 0.16 248);                    /* #2B6CB0 */
+  --upcoming-foreground: oklch(0.99 0.003 250);
+  --finished: oklch(0.5 0.02 260);                    /* slate */
+
+  --destructive: oklch(0.6 0.23 22);
+  --destructive-foreground: oklch(0.99 0.003 250);
+
+  --border: oklch(0.93 0.008 255);                    /* #E9ECEF */
+  --border-strong: oklch(0.88 0.012 255);
+  --input: oklch(0.93 0.008 255);
+  --ring: oklch(0.78 0.13 86);                        /* gold focus ring */
+
+  --chart-1: oklch(0.235 0.04 260);
+  --chart-2: oklch(0.78 0.13 86);
+  --chart-3: oklch(0.52 0.13 161);
+  --chart-4: oklch(0.62 0.23 22);
+  --chart-5: oklch(0.5 0.16 248);
+
+  --sidebar: oklch(0.985 0.005 250);
+  --sidebar-foreground: oklch(0.21 0.03 265);
+  --sidebar-primary: oklch(0.235 0.04 260);
+  --sidebar-primary-foreground: oklch(0.99 0.003 250);
+  --sidebar-accent: oklch(0.965 0.006 250);
+  --sidebar-accent-foreground: oklch(0.235 0.04 260);
+  --sidebar-border: oklch(0.93 0.008 255);
+  --sidebar-ring: oklch(0.78 0.13 86);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+}
+
+@layer components {
+  .text-eyebrow {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 4px;
+    background: var(--live);
+    color: var(--live-foreground);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .badge-live::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: currentColor;
+    animation: pulse-live 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  .flip-tile {
+    background: linear-gradient(180deg, oklch(0.99 0.003 250) 0%, oklch(0.965 0.006 250) 100%);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: inset 0 1px 0 oklch(1 0 0), 0 2px 6px oklch(0 0 0 / 0.04);
+  }
+
+  .card-elevated {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-elevated);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+  .card-elevated:hover {
+    box-shadow: var(--shadow-floating);
+    border-color: var(--border-strong);
+  }
+}
